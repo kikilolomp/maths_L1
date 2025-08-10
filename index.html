@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Rattrapage - Mathématiques L1</title>
+    
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+          },
+          svg: {
+            fontCache: 'global'
+          }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.7; margin: 0; background-color: #f8f9fa; color: #212529; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header { background-color: #003366; color: white; padding: 20px; text-align: center; border-radius: 8px; margin-bottom: 20px; }
+        header h1 { margin: 0; }
+        nav { position: sticky; top: 0; background-color: #ffffff; padding: 10px; border-bottom: 2px solid #dee2e6; z-index: 1000; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+        nav a { text-decoration: none; color: #003366; font-weight: bold; padding: 8px 12px; border-radius: 5px; transition: background-color 0.3s; }
+        nav a:hover { background-color: #e9ecef; }
+        .module, .planning { background-color: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; scroll-margin-top: 80px; }
+        h2 { color: #003366; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; }
+        h3 { color: #343a40; border-bottom: 1px solid #e9ecef; padding-bottom: 5px; margin-top: 30px;}
+        h4 { color: #495057; margin-top: 25px; }
+        ul, ol { padding-left: 20px; }
+        code { background-color: #e9ecef; padding: 2px 5px; border-radius: 4px; font-family: "Courier New", Courier, monospace; }
+        blockquote { background-color: #f8f9fa; border-left: 5px solid #0056b3; margin: 15px 0; padding: 10px 20px; }
+        .planning-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .planning-table th, .planning-table td { border: 1px solid #dee2e6; padding: 12px; text-align: left; }
+        .planning-table th { background-color: #f8f9fa; }
+        .active-day { background-color: #fff3cd !important; font-weight: bold; }
+        .active-day td:first-child::before { content: "▶ "; color: #856404; }
+        footer { text-align: center; margin-top: 40px; padding: 20px; color: #6c757d; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Mon Plan de Rattrapage Intensif</h1>
+            <p>Mathématiques L1 - Version Complète et Exhaustive</p>
+        </header>
+
+        <nav>
+            <a href="#planning">Planning</a>
+            <a href="#module0">M0: Fondations</a>
+            <a href="#module1">M1: Logique</a>
+            <a href="#module2">M2: Ensembles</a>
+            <a href="#module3">M3: Arithmétique</a>
+            <a href="#module4">M4: Applications</a>
+            <a href="#module5">M5: Matrices</a>
+            <a href="#module6">M6: Systèmes</a>
+            <a href="#module7">M7: Polynômes</a>
+            <a href="#module8">M8: Fonctions</a>
+        </nav>
+
+        <section id="planning" class="planning">
+            <h2>Votre Planning en Temps Réel</h2>
+            <p>La ligne correspondant au jour actuel est automatiquement mise en surbrillance.</p>
+            <table class="planning-table">
+                <thead>
+                    <tr>
+                        <th>Jour</th>
+                        <th>Date</th>
+                        <th>Thème Principal</th>
+                        <th>Répétitions Espacées</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="jour-1"><td>1</td><td>10/07</td><td><strong>Thème 1: Logique (Partie 1)</strong></td><td>-</td></tr>
+                    <tr id="jour-2"><td>2</td><td>11/07</td><td><strong>Thème 1: Logique (Partie 2)</strong></td><td>-</td></tr>
+                    <tr id="jour-3"><td>3</td><td>12/07</td><td><strong>Thème 2: Ensembles (Partie 1)</strong></td><td>R1 (Thème 1)</td></tr>
+                    <tr id="jour-4"><td>4</td><td>13/07</td><td><strong>Thème 2: Ensembles (Partie 2)</strong></td><td>-</td></tr>
+                    <tr id="jour-5"><td>5</td><td>14/07</td><td><strong>Thème 3: Arithmétique (Partie 1)</strong></td><td>R1(T2) + R2(T1)</td></tr>
+                    <tr id="jour-6"><td>6</td><td>15/07</td><td><strong>Thème 3: Arithmétique (Partie 2)</strong></td><td>-</td></tr>
+                    <tr id="jour-7"><td>7</td><td>16/07</td><td><strong>Thème 4: Relations (Partie 1)</strong></td><td>R1(T3) + R2(T2)</td></tr>
+                    <tr id="jour-8"><td>8</td><td>17/07</td><td><strong>Thème 4: Relations (Partie 2)</strong></td><td>R3(T1)</td></tr>
+                    <tr id="jour-9"><td>9</td><td>18/07</td><td><strong>Thème 5: Matrices (Partie 1)</strong></td><td>R1(T4) + R2(T3)</td></tr>
+                    <tr id="jour-10"><td>10</td><td>19/07</td><td><strong>Thème 5: Matrices (Partie 2)</strong></td><td>R3(T2)</td></tr>
+                    <tr id="jour-11"><td>11</td><td>20/07</td><td><strong>Thème 6: Systèmes (Partie 1)</strong></td><td>R1(T5) + R2(T4)</td></tr>
+                    <tr id="jour-12"><td>12</td><td>21/07</td><td><strong>Thème 6: Systèmes (Partie 2)</strong></td><td>R3(T3)</td></tr>
+                    <tr id="jour-13"><td>13</td><td>22/07</td><td><strong>Thème 7: Polynômes (Partie 1)</strong></td><td>R1(T6) + R2(T5)</td></tr>
+                    <tr id="jour-14"><td>14</td><td>23/07</td><td><strong>Thème 7: Polynômes (Partie 2)</strong></td><td>R3(T4)</td></tr>
+                    <tr id="jour-15"><td>15</td><td>24/07</td><td><strong>Thème 8: Fonctions (Partie 1)</strong></td><td>R1(T7) + R2(T6)</td></tr>
+                    <tr id="jour-16"><td>16</td><td>25/07</td><td><strong>Thème 8: Fonctions (Partie 2)</strong></td><td>R3(T5)</td></tr>
+                    <tr id="jour-17"><td>17</td><td>26/07</td><td><strong>JOUR DE RÉVISION 1</strong></td><td>R1(T8) + R2(T7) + R3(T6)</td></tr>
+                    <tr id="jour-18"><td>18</td><td>27/07</td><td><strong>JOUR DE RÉVISION 2</strong></td><td>R3(T7)</td></tr>
+                    <tr id="jour-19"><td>19</td><td>28/07</td><td><strong>JOUR DE RÉVISION FINALE</strong></td><td>R2(T8) + R3(T8)</td></tr>
+                    <tr id="jour-20"><td>20</td><td>29/07</td><td><strong>FIN - PRÊT POUR LA RENTRÉE</strong></td><td>-</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="module0" class="module">
+            <h2>Module 0 : Les Fondations Indispensables (Version Complète)</h2>
+            <p>Ce module est une révision approfondie des outils du lycée. La maîtrise de ces concepts est la clé pour aborder sereinement l'université.</p>
+            
+            <h3>1. Calcul Algébrique</h3>
+            <h4>a) Identités remarquables & Puissances</h4>
+            <p>Maîtrise absolue requise pour $(a \pm b)^2$, $a^2-b^2$, $(a \pm b)^3$, $a^3 \pm b^3$. Les règles de calcul sur les puissances ($a^n a^m$, $(a^n)^m$, etc.) et les fractions doivent être automatiques.</p>
+            <h4>Exercices</h4>
+            <ol>
+                <li>Développer $(2x-3)^2 - (x+1)(x-1)$.</li>
+                <li>Factoriser complètement $x^4 - 81$.</li>
+                <li>Simplifier l'expression $A = \left(\frac{a^{-2}b^3}{a^3b^{-2}}\right)^{-2}$.</li>
+            </ol>
+
+            <h3>2. Équations et Inéquations</h3>
+            <h4>a) Polynômes du second degré</h4>
+            <p>Pour $ax^2+bx+c=0$, le discriminant $\Delta = b^2-4ac$ est roi :</p>
+            <ul>
+                <li>Si $\Delta > 0$, deux racines réelles : $x_{1,2} = \frac{-b \pm \sqrt{\Delta}}{2a}$.</li>
+                <li>Si $\Delta = 0$, une racine double : $x_0 = \frac{-b}{2a}$.</li>
+                <li>Si $\Delta < 0$, pas de racine réelle (mais deux racines complexes conjuguées).</li>
+            </ul>
+            <p>Le signe du polynôme est "du signe de $a$ à l'extérieur des racines".</p>
+            <h4>b) Inéquations avec tableaux de signes</h4>
+            <p>Pour résoudre $f(x) > 0$ ou $f(x) < 0$, on étudie le signe de chaque facteur dans un tableau de signes, puis on en déduit le signe du produit ou du quotient.</p>
+            <h4>Exercices</h4>
+            <ol>
+                <li>Résoudre l'inéquation $x^2 - 5x + 6 \le 0$.</li>
+                <li>Résoudre l'inéquation $\frac{2x-4}{1-x} > 0$.</li>
+            </ol>
+
+            <h3>3. Trigonométrie</h3>
+            <p>Le cercle trigonométrique doit être votre meilleur ami. Connaître les valeurs remarquables, les signes de cos/sin dans chaque quadrant, et les formules d'addition/duplication est non négociable.</p>
+            <h4>Exercices</h4>
+            <ol>
+                <li>Résoudre dans $[-\pi, \pi]$ l'équation $\sin(2x) = \frac{\sqrt{3}}{2}$.</li>
+                <li>Démontrer la formule $\tan(a+b) = \frac{\tan(a)+\tan(b)}{1-\tan(a)\tan(b)}$.</li>
+            </ol>
+
+            <h3>4. Dérivées et Primitives</h3>
+            <p>La dérivation et l'intégration sont les deux piliers de l'analyse. Les tableaux des dérivées/primitives usuelles doivent être sus par cœur.</p>
+            <h4>Exercices</h4>
+            <ol>
+                <li>Calculer la dérivée de $h(x) = \ln(\cos(x))$.</li>
+                <li>Calculer $\int_1^e \frac{\ln(x)}{x} \,dx$. (Indice : forme $u'u^n$).</li>
+                <li>À l'aide d'une intégration par parties, calculer $\int_0^1 x e^x \,dx$.</li>
+            </ol>
+
+            <h3>5. Nombres Complexes</h3>
+            <p>La maîtrise des trois formes (algébrique, trigonométrique, exponentielle) et le passage de l'une à l'autre est fondamental.</p>
+            <h4>Exercices</h4>
+            <ol>
+                <li>Trouver les racines carrées du nombre complexe $z = 3+4i$.</li>
+                <li>Résoudre dans $\mathbb{C}$ l'équation $z^2 - (1+i)z + i = 0$.</li>
+                <li>Interpréter géométriquement l'ensemble des points M d'affixe $z$ tels que $|z-2i| = |z+1|$.</li>
+            </ol>
+            
+            <h3>6. Symboles Mathématiques : Le Langage Universel</h3>
+            <p>Comprendre et maîtriser les symboles mathématiques est essentiel pour lire et écrire le langage des mathématiques. Voici une liste des symboles les plus courants, organisés par catégorie.</p>
+            
+            <h4>a) Opérations et Relations</h4>
+            <ul>
+                <li>$+$ : Plus, addition</li>
+                <li>$-$ : Moins, soustraction</li>
+                <li>$\times$ ou $\cdot$ : Multiplié par, multiplication</li>
+                <li>$\div$ ou $/$ : Divisé par, division</li>
+                <li>$=$ : Est égal à</li>
+                <li>$\neq$ : Est différent de</li>
+                <li>$<$ : Est strictement inférieur à</li>
+                <li>$>$ : Est strictement supérieur à</li>
+                <li>$\le$ : Est inférieur ou égal à</li>
+                <li>$\ge$ : Est supérieur ou égal à</li>
+                <li>$\approx$ : Est approximativement égal à</li>
+                <li>$\propto$ : Est proportionnel à</li>
+            </ul>
+
+            <h4>b) Ensembles et Logique</h4>
+            <ul>
+                <li>$\in$ : Appartient à</li>
+                <li>$\notin$ : N'appartient pas à</li>
+                <li>$\subset$ : Est inclus dans (sous-ensemble)</li>
+                <li>$\not\subset$ : N'est pas inclus dans</li>
+                <li>$\cap$ : Intersection (et)</li>
+                <li>$\cup$ : Union (ou)</li>
+                <li>$\emptyset$ ou \{\} : Ensemble vide</li>
+                <li>$\forall$ : Pour tout (quantificateur universel)</li>
+                <li>$\exists$ : Il existe (quantificateur existentiel)</li>
+                <li>$\neg$ ou $\sim$ : Négation (non)</li>
+                <li>$\land$ : Conjonction (et logique)</li>
+                <li>$\lor$ : Disjonction (ou logique)</li>
+                <li>$\Rightarrow$ : Implication (si ... alors ...)</li>
+                <li>$\Leftrightarrow$ : Équivalence (si et seulement si)</li>
+            </ul>
+
+            <h4>c) Nombres et Constantes</h4>
+            <ul>
+                <li>$\mathbb{N}$ : Ensemble des nombres entiers naturels ($\{0, 1, 2, ...\}$)</li>
+                <li>$\mathbb{Z}$ : Ensemble des nombres entiers relatifs ($\{..., -2, -1, 0, 1, 2, ...\}$)</li>
+                <li>$\mathbb{Q}$ : Ensemble des nombres rationnels ($\{\frac{p}{q} \mid p \in \mathbb{Z}, q \in \mathbb{Z}^*\}$)</li>
+                <li>$\mathbb{R}$ : Ensemble des nombres réels</li>
+                <li>$\mathbb{C}$ : Ensemble des nombres complexes</li>
+                <li>$\pi$ : Pi (environ 3.14159)</li>
+                <li>$e$ : Base du logarithme naturel (environ 2.71828)</li>
+                <li>$i$ : Unité imaginaire ($\sqrt{-1}$)</li>
+                <li>$\infty$ : Infini</li>
+            </ul>
+
+            <h4>d) Analyse et Calcul</h4>
+            <ul>
+                <li>$\sum$ : Somme (Sigma)</li>
+                <li>$\prod$ : Produit (Pi majuscule)</li>
+                <li>$\int$ : Intégrale</li>
+                <li>$\frac{d}{dx}$ ou $'$ : Dérivée par rapport à $x$</li>
+                <li>$\partial$ : Dérivée partielle</li>
+                <li>$\lim$ : Limite</li>
+                <li>$!$ : Factorielle</li>
+                <li>$|x|$ : Valeur absolue de $x$</li>
+                <li>$\| \vec{v} \|$ : Norme d'un vecteur $\vec{v}$</li>
+            </ul>
+
+            <h4>e) Géométrie et Angles</h4>
+            <ul>
+                <li>$\theta, \alpha, \beta, \gamma$ : Lettres grecques souvent utilisées pour les angles</li>
+                <li>$\perp$ : Est perpendiculaire à</li>
+                <li>$\parallel$ : Est parallèle à</li>
+                <li>$\triangle$ : Triangle</li>
+                <li>$\angle$ : Angle</li>
+            </ul>
+
+            <h4>Exercices</h4>
+            <ol>
+                <li>Traduisez la phrase suivante en utilisant des symboles mathématiques : "Pour tout nombre réel $x$, il existe un nombre réel $y$ tel que $y$ est strictement supérieur à $x$."</li>
+                <li>Donnez la signification des expressions suivantes :
+                    <ol type="a">
+                        <li>$\exists n \in \mathbb{N}, n^2 = 5$</li>
+                        <li>$\forall x \in \mathbb{R}, x^2 \ge 0$</li>
+                        <li>$A \cap B = \emptyset$</li>
+                    </ol>
+                </li>
+                <li>Complétez avec le symbole approprié ($\in$ ou $\subset$) :
+                    <ol type="a">
+                        <li>$3 \_ \mathbb{Z}$</li>
+                        <li>$\mathbb{Q} \_ \mathbb{R}$</li>
+                        <li>$\{0, 1\} \_ \mathbb{N}$</li>
+                    </ol>
+                </li>
+            </ol>
+
+            <h3>7. Suites Numériques</h3>
+            <h4>a) Suites arithmétiques</h4>
+            <ul>
+                <li>Définition : $u_{n+1} = u_n + r$ (où $r$ est la raison).</li>
+                <li>Terme général : $u_n = u_0 + nr$.</li>
+                <li>Somme : $\sum_{k=0}^{n} u_k = (n+1) \frac{u_0+u_n}{2}$.</li>
+            </ul>
+            <h4>b) Suites géométriques</h4>
+            <ul>
+                <li>Définition : $v_{n+1} = q \times v_n$ (où $q$ est la raison).</li>
+                <li>Terme général : $v_n = v_0 \times q^n$.</li>
+                <li>Somme : $\sum_{k=0}^{n} v_k = v_0 \frac{1-q^{n+1}}{1-q}$ (si $q \neq 1$).</li>
+            </ul>
+            <h4>Exercices</h4>
+            <ol>
+                <li>Soit $(u_n)$ la suite définie par $u_0=2$ et $u_{n+1} = 2u_n - 3. On pose $v_n = u_n - 3$. Montrer que $(v_n)$ est une suite géométrique. En déduire l'expression de $u_n$ en fonction de $n$.</li>
+                <li>Calculer la limite de la suite $w_n = \frac{3^n - 2^n}{3^n + 2^n}$.</li>
+            </ol>
+
+            <h3>8. Géométrie Vectorielle</h3>
+            <h4>a) Vecteurs et coordonnées</h4>
+            <p>Un vecteur $\vec{u}$ dans l'espace a pour coordonnées $(x, y, z)$. Sa norme est $\|\vec{u}\| = \sqrt{x^2+y^2+z^2}$.</p>
+            <h4>b) Produit scalaire</h4>
+            <p>Le produit scalaire de $\vec{u}(x,y,z)$ et $\vec{v}(x',y',z')$ a deux définitions :</p>
+            <ul>
+                <li>Analytique : $\vec{u} \cdot \vec{v} = xx' + yy' + zz'$.</li>
+                <li>Géométrique : $\vec{u} \cdot \vec{v} = \|\vec{u}\| \|\vec{v}\| \cos(\theta)$, où $\theta$ est l'angle entre les deux vecteurs.</li>
+            </ul>
+            <p><strong>Application principale :</strong> $\vec{u} \cdot \vec{v} = 0 \Leftrightarrow \vec{u}$ et $\vec{v}$ sont orthogonaux.</p>
+            <h4>Exercices</h4>
+            <ol>
+                <li>Soient les points A(1,2,3), B(2,0,1) et C(-1,1,0). Les droites (AB) et (AC) sont-elles perpendiculaires ?</li>
+                <li>Trouver une équation cartésienne du plan passant par A(1,1,1) et de vecteur normal $\vec{n}(2, -1, 3)$.</li>
+            </ol>
+        </section>
+
+        <section id="module1" class="module">
+            <h2>Module 1 : Logique et Raisonnements</h2>
+            <h3>1. Cours Détaillé</h3>
+            <h4>a) La brique de base : la Proposition</h4>
+            <p>Une proposition est une affirmation qui peut être, sans ambiguïté, soit <strong>Vraie (V)</strong>, soit <strong>Fausse (F)</strong>.</p>
+            <blockquote>
+                <strong>Exemples :</strong> "$2 + 2 = 4$" (Vraie). "$1 = 0$" (Fausse).<br>
+                <strong>Contre-exemple :</strong> "$x > 2$" n'est pas une proposition car sa valeur dépend de $x$. C'est un <strong>prédicat</strong>.
+            </blockquote>
+
+            <h4>b) Assembler les briques : les Opérateurs Logiques</h4>
+            <ul>
+                <li><strong>Négation ($\neg$) - "non"</strong> : Inverse la valeur de vérité.</li>
+                <li><strong>Conjonction ($\land$) - "et"</strong> : $P \land Q$ est Vraie uniquement si P et Q sont toutes les deux Vraies.</li>
+                <li><strong>Disjonction ($\lor$) - "ou"</strong> : $P \lor Q$ est Fausse uniquement si P et Q sont toutes les deux Fausses.</li>
+                <li><strong>Implication ($\Rightarrow$) - "si ... alors ..."</strong> : $P \Rightarrow Q$ est Fausse uniquement si P est Vraie et Q est Fausse. C'est une promesse qui n'est rompue que dans ce cas.</li>
+                <li><strong>Équivalence ($\Leftrightarrow$) - "si et seulement si"</strong> : $P \Leftrightarrow Q$ est Vraie si P et Q ont la même valeur de vérité.</li>
+            </ul>
+
+            <h4>c) Parler de l'infini : les Quantificateurs</h4>
+            <ul>
+                <li><strong>Universel ($\forall$) - "Pour tout"</strong> : $\forall x \in E, P(x)$ signifie que P est vraie pour tous les éléments de E. Pour le réfuter, un seul contre-exemple suffit.</li>
+                <li><strong>Existentiel ($\exists$) - "Il existe"</strong> : $\exists x \in E, P(x)$ signifie qu'il y a au moins un élément dans E pour qui P est vraie. Pour le prouver, un seul exemple suffit.</li>
+            </ul>
+            <blockquote><strong>Négation des quantificateurs :</strong> $\neg(\forall x, P(x)) \Leftrightarrow \exists x, \neg P(x)$ et $\neg(\exists x, P(x)) \Leftrightarrow \forall x, \neg P(x)$.</blockquote>
+
+            <h4>d) Les grandes stratégies de preuve</h4>
+            <ul>
+                <li><strong>Raisonnement Direct :</strong> On suppose P vraie et on déroule les déductions pour arriver à Q.</li>
+                <li><strong>Raisonnement par Contraposée :</strong> On prouve que $\neg Q \Rightarrow \neg P$. Utile quand les conclusions sont des négations.</li>
+                <li><strong>Raisonnement par l'Absurde :</strong> On suppose le contraire de ce qu'on veut prouver et on montre que cela mène à une contradiction.</li>
+                <li><strong>Raisonnement par Récurrence :</strong> L'effet domino pour prouver une propriété $P(n)$ pour $n \ge n_0$.
+                    <ol>
+                        <li><strong>Initialisation :</strong> On prouve $P(n_0)$.</li>
+                        <li><strong>Hérédité :</strong> On suppose $P(k)$ vraie (hypothèse de récurrence) et on prouve $P(k+1)$.</li>
+                        <li><strong>Conclusion :</strong> La propriété est vraie pour tout $n \ge n_0$.</li>
+                    </ol>
+                </li>
+            </ul>
+
+            <h3>2. Exercices</h3>
+            <h4>Niveau 1 : Prise en main</h4>
+            <ol>
+                <li><strong>Propositions ou non ?</strong> Dites si les phrases suivantes sont des propositions mathématiques.
+                    <ol type="a">
+                        <li>$3 \times 5 = 15$</li>
+                        <li>$x - 1 = 0$</li>
+                        <li>"Pour tout entier $n$, $n$ est pair."</li>
+                    </ol>
+                </li>
+                <li><strong>Valeur de vérité.</strong> Soient P: "$5 > 3$" et Q: "$5$ est un nombre pair". Quelle est la valeur de vérité de : $P \land Q$, $P \lor Q$, $\neg Q$, $P \Rightarrow Q$ ?</li>
+            </ol>
+
+            <h4>Niveau 2 : Entraînement</h4>
+            <ol start="3">
+                <li>Dressez la table de vérité complète de la proposition $(P \land Q) \Rightarrow P$. Que remarquez-vous ?</li>
+                <li>Traduisez en langage mathématique, puis niez les propositions suivantes :
+                    <ol type="a">
+                        <li>"Tous les nombres réels ont une racine carrée."</li>
+                        <li>"Il existe un entier qui est à la fois pair et impair."</li>
+                    </ol>
+                </li>
+                <li>Soit $n$ un entier. En utilisant un raisonnement par contraposée, montrez que si $n^2$ est pair, alors $n$ est pair.</li>
+            </ol>
+
+            <h4>Niveau 3 : Défi</h4>
+            <ol start="6">
+                <li>Démontrez par récurrence que pour tout entier $n \ge 1$, la somme des $n$ premiers entiers est donnée par la formule :
+                    $$ \sum_{i=1}^{n} i = 1 + 2 + \dots + n = \frac{n(n+1)}{2} $$
+                </li>
+            </ol>
+        </section>
+
+        <section id="module2" class="module">
+            <h2>Module 2 : Vocabulaire Ensembliste</h2>
+            <h3>1. Cours Détaillé</h3>
+            <h4>a) Définitions de base</h4>
+            <ul>
+                <li><strong>Ensemble :</strong> Une collection d'objets, appelés <strong>éléments</strong>, sans notion d'ordre ni de répétition. On le note avec des accolades, ex: $E = \{1, 2, 3\}$.</li>
+                <li><strong>Appartenance ($\in$) :</strong> Le symbole qui lie un élément à son ensemble. On lit $2 \in E$ "2 appartient à E".</li>
+                <li><strong>Inclusion ($\subset$) :</strong> Le symbole qui lie un ensemble à un autre. $A \subset B$ signifie que A est un <strong>sous-ensemble</strong> de B, c'est-à-dire que tous les éléments de A sont aussi dans B. $\forall x, (x \in A \Rightarrow x \in B)$.</li>
+            </ul>
+            <blockquote><strong>Attention :</strong> Ne pas confondre $x \in E$ (un élément dans un ensemble) et $\{x\} \subset E$ (un ensemble contenant un élément est inclus dans un autre ensemble).</blockquote>
+
+            <h4>b) Opérations sur les ensembles</h4>
+            <p>Soient A et B deux sous-ensembles d'un ensemble de référence E (l'univers).</p>
+            <ul>
+                <li><strong>Union ($A \cup B$) :</strong> L'ensemble des éléments qui sont dans A, OU dans B, OU dans les deux. $A \cup B = \{x \in E \mid x \in A \lor x \in B\}$.</li>
+                <li><strong>Intersection ($A \cap B$) :</strong> L'ensemble des éléments qui sont à la fois dans A ET dans B. $A \cap B = \{x \in E \mid x \in A \land x \in B\}$.</li>
+                <li><strong>Complémentaire ($A^c$ ou $\bar{A}$) :</strong> L'ensemble de tous les éléments de E qui ne sont PAS dans A. $A^c = \{x \in E \mid x \notin A\}$.</li>
+                <li><strong>Différence ($A \setminus B$) :</strong> L'ensemble des éléments qui sont dans A mais PAS dans B. On peut aussi l'écrire $A \setminus B = A \cap B^c$.</li>
+            </ul>
+            <blockquote><strong>Lois de Morgan :</strong> $\overline{A \cup B} = \bar{A} \cap \bar{B}$ et $\overline{A \cap B} = \bar{A} \cup \bar{B}$.</blockquote>
+
+            <h4>c) Ensemble des parties et Produit Cartésien</h4>
+            <ul>
+                <li><strong>Ensemble des parties ($\mathcal{P}(E)$) :</strong> C'est l'ensemble de TOUS les sous-ensembles possibles de E, y compris l'ensemble vide $\emptyset$ et E lui-même. Si E a $n$ éléments, $\mathcal{P}(E)$ a $2^n$ éléments.</li>
+                <li><strong>Produit Cartésien ($A \times B$) :</strong> L'ensemble de tous les couples ordonnés $(a, b)$ où $a$ vient de A et $b$ vient de B. $A \times B = \{(a, b) \mid a \in A, b \in B\}$. Attention, en général $A \times B \neq B \times A$.</li>
+            </ul>
+
+            <h3>2. Exercices</h3>
+            <h4>Niveau 1 : Prise en main</h4>
+            <ol>
+                <li>Soient $E = \{0, 1, 2, 3, 4, 5\}$, $A = \{1, 2, 3\}$, $B = \{3, 4\}$. Calculez : $A \cup B$, $A \cap B$, $A \setminus B$, $A^c$.</li>
+                <li>Soit $F = \{a, b\}$. Listez tous les éléments de $\mathcal{P}(F)$.</li>
+            </ol>
+
+            <h4>Niveau 2 : Entraînement</h4>
+            <ol start="3">
+                <li>Soient A, B, C trois sous-ensembles d'un ensemble E. En utilisant les définitions, montrez que $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ (distributivité).</li>
+                <li>Si $\text{card}(A) = 10$, $\text{card}(B) = 8$ et $\text{card}(A \cap B) = 3$, quel est le cardinal de $A \cup B$ ? (Indice : formule du crible de Poincaré).</li>
+                <li>Les ensembles $A_1 = \{x \in \mathbb{Z} \mid x < 0\}$, $A_2 = \{0\}$ et $A_3 = \{x \in \mathbb{Z} \mid x > 0\}$ forment-ils une partition de $\mathbb{Z}$ ? Justifiez.</li>
+            </ol>
+
+            <h4>Niveau 3 : Défi</h4>
+            <ol start="6">
+                <li>Soient A et B deux sous-ensembles d'un ensemble E. Montrer l'équivalence : $A \subset B \Leftrightarrow A \cup B = B \Leftrightarrow A \cap B = A$.</li>
+            </ol>
+        </section>
+        
+        <section id="module3" class="module">
+            <h2>Module 3 : Arithmétique</h2>
+            <h3>1. Cours Détaillé</h3>
+            <h4>a) Division Euclidienne</h4>
+            <p>Pour un entier $a$ (dividende) et un entier non nul $b$ (diviseur), il existe un <strong>unique</strong> couple d'entiers $(q, r)$ (quotient, reste) tel que :</p>
+            $$ a = bq + r \quad \text{avec} \quad 0 \le r < |b| $$
+            <blockquote><strong>Exemple :</strong> La division de -25 par 7. On a $-25 = 7 \times (-4) + 3$. Donc $q=-4$ et $r=3$. Attention, le reste est toujours positif !</blockquote>
+
+            <h4>b) PGCD et Algorithme d'Euclide</h4>
+            <ul>
+                <li><strong>Divisibilité :</strong> On dit que $b$ divise $a$ (noté $b|a$) s'il existe un entier $k$ tel que $a=bk$.</li>
+                <li><strong>PGCD :</strong> Le Plus Grand Commun Diviseur de $a$ et $b$ est le plus grand entier positif qui divise à la fois $a$ et $b$.</li>
+                <li><strong>Algorithme d'Euclide :</strong> Méthode efficace pour trouver le PGCD. On effectue des divisions euclidiennes successives. Le PGCD est le dernier reste non nul.</li>
+            </ul>
+            <blockquote><strong>Exemple pour pgcd(60, 42) :</strong><br>
+            $60 = 42 \times 1 + 18$<br>
+            $42 = 18 \times 2 + 6$<br>
+            $18 = 6 \times 3 + 0$<br>
+            Le dernier reste non nul est 6, donc pgcd(60, 42) = 6.</blockquote>
+
+            <h4>c) Théorème de Bézout et de Gauss</h4>
+            <ul>
+                <li><strong>Théorème de Bézout :</strong> Soient $a$ et $b$ deux entiers. Il existe des entiers $u$ et $v$ tels que $au + bv = \text{pgcd}(a, b)$. On trouve $u$ et $v$ en "remontant" l'algorithme d'Euclide.</li>
+                <li><strong>Nombres premiers entre eux :</strong> $a$ et $b$ sont premiers entre eux si $\text{pgcd}(a, b) = 1$. D'après Bézout, cela équivaut à l'existence de $u, v$ tels que $au+bv=1$.</li>
+                <li><strong>Théorème de Gauss :</strong> Si $c$ divise le produit $ab$ et que $c$ est premier avec $a$, alors $c$ doit diviser $b$.</li>
+            </ul>
+
+            <h4>d) Congruences</h4>
+            <p>On dit que $a$ est <strong>congru à $b$ modulo $n$</strong>, noté $a \equiv b \pmod{n}$, si $n$ divise la différence $(a-b)$. Cela revient à dire que $a$ et $b$ ont le même reste dans la division par $n$.</p>
+            <blockquote><strong>Propriétés :</strong> Les congruences sont compatibles avec l'addition et la multiplication. Si $a \equiv b \pmod{n}$ et $c \equiv d \pmod{n}$, alors :<br>
+            $a+c \equiv b+d \pmod{n}$<br>
+            $a \times c \equiv b \times d \pmod{n}$</blockquote>
+
+            <h3>2. Exercices</h3>
+            <h4>Niveau 1 : Prise en main</h4>
+            <ol>
+                <li>Déterminer le quotient et le reste de la division euclidienne de -50 par 8.</li>
+                <li>En utilisant l'algorithme d'Euclide, calculer pgcd(132, 45).</li>
+                <li>Vérifier si $111 \equiv 3 \pmod{12}$.</li>
+            </ol>
+
+            <h4>Niveau 2 : Entraînement</h4>
+            <ol start="4">
+                <li>En utilisant le résultat de l'exercice 2, trouver deux entiers $u$ et $v$ tels que $132u + 45v = \text{pgcd}(132, 45)$.</li>
+                <li>Résoudre dans $\mathbb{Z}$ l'équation $5x \equiv 4 \pmod{7}$.</li>
+                <li>Quel est le reste de la division de $3^{100}$ par 4 ? (Indice : regardez les premières puissances de 3 modulo 4).</li>
+            </ol>
+
+            <h4>Niveau 3 : Défi</h4>
+            <ol start="7">
+                <li>Montrer que pour tout entier $n$, le nombre $n(n^2+5)$ est divisible par 6. (Indice : raisonner modulo 2 et modulo 3).</li>
+            </ol>
+        </section>
+        
+        <section id="module4" class="module">
+            <h2>Module 4 : Relations, Fonctions, Applications</h2>
+            <h3>1. Cours Détaillé</h3>
+            <h4>a) Application (ou Fonction)</h4>
+            <p>Une application $f$ d'un ensemble de départ $E$ vers un ensemble d'arrivée $F$, notée $f: E \to F$, est un procédé qui à <strong>chaque</strong> élément $x \in E$ associe un <strong>unique</strong> élément $y \in F$, noté $y=f(x)$.</p>
+            <blockquote><strong>Points clés :</strong> Tout élément de $E$ doit avoir une image. Cette image doit être unique.</blockquote>
+
+            <h4>b) Injectivité, Surjectivité, Bijectivité</h4>
+            <ul>
+                <li><strong>Application Injective :</strong> $f$ est injective si deux éléments distincts de $E$ ont toujours des images distinctes dans $F$.
+                <br>Formellement : $\forall x_1, x_2 \in E, (f(x_1) = f(x_2) \Rightarrow x_1 = x_2)$.
+                <br><em>Analogie : Dans une classe, chaque élève a un numéro de casier différent.</em></li>
+                <li><strong>Application Surjective :</strong> $f$ est surjective si tout élément de l'ensemble d'arrivée $F$ est l'image d'au moins un élément de $E$.
+                <br>Formellement : $\forall y \in F, \exists x \in E, y = f(x)$.
+                <br><em>Analogie : Toutes les places d'un cinéma sont occupées.</em></li>
+                <li><strong>Application Bijective :</strong> $f$ est bijective si elle est à la fois injective ET surjective. Chaque élément de $F$ a exactement un antécédent dans $E$.
+                <br><em>Analogie : Un mariage parfait où chaque personne a un et un seul partenaire.</em></li>
+            </ul>
+            <blockquote><strong>Exemple :</strong> Soit $f: \mathbb{R} \to \mathbb{R}$ définie par $f(x)=x^2$.
+            <br>- Non injective car $f(-2)=f(2)=4$.
+            <br>- Non surjective car -1 n'a pas d'antécédent.
+            <br>Mais si on change les ensembles, $g: \mathbb{R}^+ \to \mathbb{R}^+$ avec $g(x)=x^2$ est bijective !</blockquote>
+
+            <h4>c) Composition et Application Réciproque</h4>
+            <ul>
+                <li><strong>Composition ($g \circ f$) :</strong> Si $f: E \to F$ et $g: F \to G$, on peut composer les applications. $(g \circ f)(x) = g(f(x))$. On applique d'abord $f$, puis $g$.</li>
+                <li><strong>Application Réciproque ($f^{-1}$) :</strong> Si une application $f: E \to F$ est <strong>bijective</strong>, alors elle admet une application réciproque $f^{-1}: F \to E$ qui "défait" ce que $f$ a fait. Pour tout $y \in F$, $f^{-1}(y)$ est l'unique $x \in E$ tel que $f(x)=y$.</li>
+            </ul>
+
+            <h3>2. Exercices</h3>
+            <h4>Niveau 1 : Prise en main</h4>
+            <ol>
+                <li>Soit $f: \mathbb{Z} \to \mathbb{Z}$ définie par $f(n) = 2n$. Est-elle injective ? Surjective ?</li>
+                <li>Soit $g: \mathbb{R} \to \mathbb{R}$ définie par $g(x) = x+1$. Est-elle injective ? Surjective ? Bijective ?</li>
+            </ol>
+
+            <h4>Niveau 2 : Entraînement</h4>
+            <ol start="3">
+                <li>Soit $h: \mathbb{R} \setminus \{1\} \to \mathbb{R}$ définie par $h(x) = \frac{3x+2}{x-1}$. Montrer que $h$ est injective.</li>
+                <li>L'application $h$ de l'exercice 3 est-elle surjective sur $\mathbb{R}$ ? Déterminer son ensemble image $Im(h)$ et montrer que $h$ est une bijection de $\mathbb{R} \setminus \{1\}$ sur $Im(h)$.</li>
+                <li>Trouver l'application réciproque $h^{-1}$ de la bijection définie à l'exercice 4.</li>
+            </ol>
+
+            <h4>Niveau 3 : Défi</h4>
+            <ol start="6">
+                <li>Soient $f: E \to F$ et $g: F \to G$.
+                <br>a) Montrer que si $g \circ f$ est injective, alors $f$ est injective.
+                <br>b) Montrer que si $g \circ f$ est surjective, alors $g$ est surjective.</li>
+            </ol>
+        </section>
+        
+        <section id="module5" class="module">
+            <h2>Module 5 : Calcul Matriciel</h2>
+            <h3>1. Cours Détaillé</h3>
+            <h4>a) Définitions</h4>
+            <p>Une matrice de taille $m \times n$ est un tableau de nombres à $m$ lignes et $n$ colonnes.</p>
+            
+            <h4>b) Opérations sur les matrices</h4>
+            <ul>
+                <li><strong>Addition :</strong> On ne peut additionner que des matrices de même taille. On additionne les coefficients terme à terme.</li>
+                <li><strong>Multiplication par un scalaire :</strong> On multiplie chaque coefficient de la matrice par le nombre (scalaire).</li>
+                <li><strong>Produit matriciel :</strong> Le produit $C = AB$ n'est possible que si le nombre de colonnes de $A$ est égal au nombre de lignes de $B$. Si $A$ est $m \times n$ et $B$ est $n \times p$, alors $C$ sera $m \times p$. Le coefficient $c_{ij}$ (ligne i, colonne j) s'obtient en faisant le produit scalaire de la ligne $i$ de $A$ par la colonne $j$ de $B$.</li>
+            </ul>
+            <blockquote><strong>Attention :</strong> Le produit matriciel n'est PAS commutatif. En général, $AB \neq BA$.</blockquote>
+
+            <h4>c) Matrices carrées : Déterminant et Inverse</h4>
+            <ul>
+                <li><strong>Matrice identité ($I_n$) :</strong> Matrice carrée de taille $n$ avec des 1 sur la diagonale et des 0 partout ailleurs. C'est l'élément neutre pour la multiplication : $AI=IA=A$.</li>
+                <li><strong>Matrice inversible :</strong> Une matrice carrée $A$ est dite inversible s'il existe une matrice $A^{-1}$ telle que $AA^{-1} = A^{-1}A = I_n$.</li>
+                <li><strong>Déterminant ($\det(A)$) :</strong> Un nombre associé à une matrice carrée.
+                    <br>- Pour une matrice $2 \times 2$, $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, $\det(A) = ad-bc$.
+                    <br>- Pour une matrice $3 \times 3$, on peut utiliser la règle de Sarrus.
+                    <br><strong>Théorème fondamental :</strong> Une matrice carrée $A$ est inversible si et seulement si $\det(A) \neq 0$.
+                    <br><strong>Propriété :</strong> $\det(AB) = \det(A)\det(B)$.
+                </li>
+            </ul>
+
+            <h3>2. Exercices</h3>
+            <h4>Niveau 1 : Prise en main</h4>
+            <ol>
+                <li>Soient $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ et $B = \begin{pmatrix} 0 & -1 \\ 1 & 2 \end{pmatrix}$. Calculez $A+B$ et $3A$.</li>
+                <li>Avec les matrices A et B de l'exercice 1, calculez $AB$ et $BA$. Conclure.</li>
+                <li>Calculez le déterminant de $A = \begin{pmatrix} 5 & 2 \\ -1 & 3 \end{pmatrix}$. Est-elle inversible ?</li>
+            </ol>
+
+            <h4>Niveau 2 : Entraînement</h4>
+            <ol start="4">
+                <li>Calculez le déterminant de $M = \begin{pmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \\ 0 & 4 & -2 \end{pmatrix}$.</li>
+                <li>Trouvez l'inverse de la matrice $P = \begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}$ en utilisant la formule $A^{-1} = \frac{1}{\det(A)} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$.</li>
+                <li>Soit $N = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$. Calculez $N^2$, $N^3$. Conjecturer une formule pour $N^n$ et la prouver par récurrence.</li>
+            </ol>
+
+            <h4>Niveau 3 : Défi</h4>
+            <ol start="7">
+                <li>Soit $A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$. Montrer que $A^2 - 3A + I_2 = 0$ (où 0 est la matrice nulle). En déduire que A est inversible et exprimer $A^{-1}$ en fonction de $A$ et $I_2$.</li>
+            </ol>
+        </section>
+        
+        <section id="module6" class="module">
+            <h2>Module 6 : Systèmes Linéaires</h2>
+            <h3>1. Cours Détaillé</h3>
+            <h4>a) Représentation d'un système</h4>
+            <p>Un système de $m$ équations à $n$ inconnues peut s'écrire sous forme matricielle :</p>
+            $$ AX = B $$
+            <p>où $A$ est la matrice des coefficients ($m \times n$), $X$ est le vecteur colonne des inconnues ($n \times 1$), et $B$ est le vecteur colonne du second membre ($m \times 1$).</p>
+
+            <h4>b) La méthode du Pivot de Gauss</h4>
+            <p>C'est l'algorithme fondamental pour résoudre n'importe quel système linéaire. Le but est de transformer le système initial en un système <strong>triangulaire supérieur</strong> équivalent (plus facile à résoudre) en utilisant des opérations élémentaires sur les lignes.</p>
+            <p><strong>Opérations autorisées :</strong></p>
+            <ul>
+                <li>$L_i \leftrightarrow L_j$ : Échanger deux lignes.</li>
+                <li>$L_i \leftarrow \lambda L_i$ : Multiplier une ligne par un scalaire non nul $\lambda$.</li>
+                <li>$L_i \leftarrow L_i + \lambda L_j$ : Ajouter à une ligne un multiple d'une autre ligne. C'est l'opération clé pour faire apparaître des zéros.</li>
+            </ul>
+            <p>Une fois le système triangulaire, on le résout par "remontée" en partant de la dernière ligne.</p>
+
+            <h4>c) Interprétation des résultats</h4>
+            <p>Après l'application du pivot de Gauss, on peut aboutir à trois cas :</p>
+            <ul>
+                <li><strong>Solution unique :</strong> Le système triangulaire n'a que des coefficients non nuls sur sa diagonale.</li>
+                <li><strong>Aucune solution :</strong> On obtient une ligne de la forme $0x_1 + \dots + 0x_n = c$ avec $c \neq 0$. C'est une contradiction ($0=c$), le système est impossible.</li>
+                <li><strong>Infinité de solutions :</strong> On obtient une ou plusieurs lignes de la forme $0x_1 + \dots + 0x_n = 0$. Ces lignes n'apportent pas de contrainte. Le système a des variables "libres" (paramètres) qui peuvent prendre n'importe quelle valeur.</li>
+            </ul>
+
+            <h3>2. Exercices</h3>
+            <h4>Niveau 1 : Prise en main</h4>
+            <ol>
+                <li>Écrire le système suivant sous forme matricielle $AX=B$ : $\begin{cases} 2x - y = 3 \\ x + 3y = -2 \end{cases}$</li>
+                <li>Résoudre le système de l'exercice 1.</li>
+            </ol>
+
+            <h4>Niveau 2 : Entraînement</h4>
+            <p>Résoudre les systèmes suivants par la méthode du pivot de Gauss :</p>
+            <ol start="3">
+                <li>$\begin{cases} x + y + 2z = 3 \\ 2x - y + 3z = 2 \\ 3x + y - z = 6 \end{cases}$</li>
+                <li>$\begin{cases} x + 2y - z = 1 \\ 2x + 4y - 2z = 3 \\ -x + y + z = 0 \end{cases}$ (Attention, cas particulier)</li>
+                <li>$\begin{cases} x - y + z = 2 \\ 2x + y - z = 1 \\ 4x - y + z = 5 \end{cases}$ (Attention, cas particulier)</li>
+            </ol>
+
+            <h4>Niveau 3 : Défi</h4>
+            <ol start="6">
+                <li>Discuter, en fonction du paramètre réel $m$, le nombre de solutions du système :
+                $\begin{cases} x + y + mz = 1 \\ x + my + z = 1 \\ mx + y + z = 1 \end{cases}$</li>
+            </ol>
+        </section>
+        
+        <section id="module7" class="module">
+            <h2>Module 7 : Polynômes</h2>
+            <h3>1. Cours Détaillé</h3>
+            <h4>a) Définitions</h4>
+            <p>Un polynôme à une indéterminée $X$ est une expression de la forme :</p>
+            $$ P(X) = a_n X^n + a_{n-1} X^{n-1} + \dots + a_1 X + a_0 $$
+            <p>Le <strong>degré</strong> de $P$, noté $\deg(P)$, est le plus grand entier $n$ tel que $a_n \neq 0$.</p>
+
+            <h4>b) Opérations et Division Euclidienne</h4>
+            <ul>
+                <li><strong>Addition et Multiplication :</strong> Se font de manière naturelle. $\deg(P+Q) \le \max(\deg(P), \deg(Q))$ et $\deg(PQ) = \deg(P) + \deg(Q)$.</li>
+                <li><strong>Division Euclidienne :</strong> Pour deux polynômes $A$ et $B$ ($B \neq 0$), il existe un unique couple de polynômes $(Q, R)$ tel que :
+                $$ A = BQ + R \quad \text{avec} \quad \deg(R) < \deg(B) $$</li>
+            </ul>
+
+            <h4>c) Racines d'un polynôme</h4>
+            <ul>
+                <li><strong>Racine :</strong> Un nombre $\alpha$ est une racine de $P$ si $P(\alpha) = 0$.</li>
+                <li><strong>Théorème fondamental :</strong> $\alpha$ est une racine de $P$ si et seulement si le polynôme $(X-\alpha)$ divise $P$.</li>
+                <li><strong>Racine multiple :</strong> On dit que $\alpha$ est une racine d'ordre de multiplicité $k$ si $(X-\alpha)^k$ divise $P$, mais $(X-\alpha)^{k+1}$ ne divise pas $P$.</li>
+                <li><strong>Caractérisation par les dérivées :</strong> $\alpha$ est une racine d'ordre au moins $k$ si et seulement si $P(\alpha) = P'(\alpha) = \dots = P^{(k-1)}(\alpha) = 0$.</li>
+            </ul>
+
+            <h3>2. Exercices</h3>
+            <h4>Niveau 1 : Prise en main</h4>
+            <ol>
+                <li>Soient $A(X) = X^2-1$ et $B(X) = X+2$. Calculez $A(X)+B(X)$ et $A(X)B(X)$.</li>
+                <li>Vérifier que 2 est une racine du polynôme $P(X) = X^3 - 2X^2 - X + 2$.</li>
+            </ol>
+
+            <h4>Niveau 2 : Entraînement</h4>
+            <ol start="3">
+                <li>Effectuez la division euclidienne de $A(X) = 2X^4 - 3X^3 + X^2 - 1$ par $B(X) = X^2 - 2$.</li>
+                <li>En utilisant le résultat de l'exercice 2, factoriser complètement le polynôme $P(X) = X^3 - 2X^2 - X + 2$.</li>
+                <li>Montrer que 1 est une racine double du polynôme $Q(X) = X^3 - 3X + 2$. Quelle est la troisième racine ?</li>
+            </ol>
+
+            <h4>Niveau 3 : Défi</h4>
+            <ol start="6">
+                <li>Trouver un polynôme $P$ de degré 3 tel que $P(0)=P(1)=P(2)=1$ et $P(3)=7$.</li>
+            </ol>
+        </section>
+        
+        <section id="module8" class="module">
+            <h2>Module 8 : Rappels sur les Fonctions (Analyse)</h2>
+            <h3>1. Cours Détaillé</h3>
+            <h4>a) Limites et Formes Indéterminées (FI)</h4>
+            <p>Les 4 FI principales sont : $\frac{\infty}{\infty}$, $\frac{0}{0}$, $\infty - \infty$, et $0 \times \infty$.</p>
+            <p><strong>Techniques pour lever une FI :</strong></p>
+            <ul>
+                <li><strong>Polynômes / Fractions rationnelles en $\pm\infty$ :</strong> Factoriser par le terme de plus haut degré. La limite est celle du rapport des termes de plus haut degré.</li>
+                <li><strong>Racines carrées :</strong> Utiliser l'expression conjuguée.</li>
+                <li><strong>Limites en un point $a$ du type $\frac{0}{0}$ :</strong>
+                    <br>- Factoriser le numérateur et le dénominateur (si ce sont des polynômes).
+                    <br>- Reconnaître un taux d'accroissement : $\lim_{x \to a} \frac{f(x)-f(a)}{x-a} = f'(a)$.
+                </li>
+                <li><strong>Croissances comparées en $+\infty$ :</strong> Les exponentielles l'emportent sur les puissances, qui l'emportent sur les logarithmes.
+                $$ \lim_{x \to +\infty} \frac{\ln(x)}{x^a} = 0 \quad (a>0), \quad \lim_{x \to +\infty} \frac{x^a}{e^x} = 0 $$</li>
+            </ul>
+
+            <h4>b) Asymptotes</h4>
+            <ul>
+                <li><strong>Asymptote verticale :</strong> La droite $x=a$ est asymptote verticale si $\lim_{x \to a} f(x) = \pm\infty$.</li>
+                <li><strong>Asymptote horizontale :</strong> La droite $y=L$ est asymptote horizontale en $\pm\infty$ si $\lim_{x \to \pm\infty} f(x) = L$.</li>
+                <li><strong>Asymptote oblique :</strong> S'il n'y a pas d'asymptote horizontale. La droite $y=ax+b$ est asymptote oblique si :
+                    <br>1. On calcule $a = \lim_{x \to \pm\infty} \frac{f(x)}{x}$. Si $a$ est un réel fini non nul.
+                    <br>2. On calcule $b = \lim_{x \to \pm\infty} (f(x) - ax)$. Si $b$ est un réel fini.
+                </li>
+            </ul>
+
+            <h4>c) Dérivée et étude de variations</h4>
+            <p>Le signe de la dérivée $f'(x)$ donne les variations de la fonction $f(x)$ :</p>
+            <ul>
+                <li>Si $f'(x) > 0$ sur un intervalle $I$, alors $f$ est strictement croissante sur $I$.</li>
+                <li>Si $f'(x) < 0$ sur un intervalle $I$, alors $f$ est strictement décroissante sur $I$.</li>
+            </ul>
+
+            <h3>2. Exercices</h3>
+            <h4>Niveau 1 : Prise en main</h4>
+            <ol>
+                <li>Calculer $\lim_{x \to +\infty} \frac{2x^2 - 5x + 1}{3x^2 + 1}$.</li>
+                <li>Calculer $\lim_{x \to 3} \frac{x^2 - 9}{x - 3}$.</li>
+                <li>Calculer la dérivée de $f(x) = x^2 e^x$.</li>
+            </ol>
+
+            <h4>Niveau 2 : Entraînement</h4>
+            <ol start="4">
+                <li>Calculer $\lim_{x \to +\infty} (\sqrt{x^2+6x} - x)$.</li>
+                <li>Déterminer le domaine de définition et calculer la dérivée de $g(x) = \ln(x^2-4)$.</li>
+                <li>Déterminer les équations des asymptotes à la courbe de la fonction $h(x) = \frac{2x^2+x-1}{x+1}$.</li>
+            </ol>
+
+            <h4>Niveau 3 : Défi</h4>
+            <ol start="7">
+                <li>Faire l'étude complète de la fonction $f(x) = x + \sqrt{x^2-1}$ (domaine, limites, asymptotes, dérivée, tableau de variations et allure de la courbe).</li>
+            </ol>
+        </section>
+
+        <footer>
+            <p>Généré par Dinobot - Votre assistant pédagogique. Bon courage !</p>
+        </footer>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const startDate = new Date('2024-07-10T00:00:00Z');
+            const today = new Date();
+            const todayDateOnly = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            const startDateDateOnly = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+            const timeDiff = todayDateOnly.getTime() - startDateDateOnly.getTime();
+            const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+            if (dayDiff > 0 && dayDiff <= 20) {
+                const activeRow = document.getElementById('jour-' + dayDiff);
+                if (activeRow) {
+                    activeRow.classList.add('active-day');
+                    activeRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        };
+    </script>
+
+</body>
+</html>
